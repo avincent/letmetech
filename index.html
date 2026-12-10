@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>letmetech — WordPress-Style Modern SaaS &amp; Mobile App Studio</title>
+  <title>letmetech</title>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,62 +76,64 @@
   </div>
 
   <!-- Primary WordPress Header / Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-sm group-hover:bg-blue-700 transition-colors">
-          L
-        </div>
-        <div>
-          <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 block leading-none">
-            letme<span class="text-blue-600">tech</span>
-          </span>
-          <span class="text-[11px] font-medium text-slate-500 tracking-wide">Mobile &amp; AI Solutions</span>
-        </div>
+<header class="sticky top-0 z-40 bg-[#e0e3ef]/95 backdrop-blur-md border-b border-white/15 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <img
+        src="images/lmtlogo.png"
+        alt="LetMeTech Logo"
+        class="w-13 h-12 rounded-lg object-contain shadow-sm transition-transform duration-200 group-hover:scale-125"
+      />
+      <div>
+        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 block leading-none">
+          letme<span class="text-blue-600">tech</span>
+        </span>
+        <span class="text-[11px] font-medium text-slate-500 tracking-wide">Mobile &amp; AI Solutions</span>
+      </div>
+    </a>
+
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+      <a href="#home" class="text-blue-600">Home</a>
+      <a href="#features" class="hover:text-blue-600 transition-colors">Why letmetech</a>
+      <a href="#apps" class="hover:text-blue-600 transition-colors">Our Apps</a>
+      <a href="#comparison" class="hover:text-blue-600 transition-colors">App Matrix</a>
+      <a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a>
+    </nav>
+
+    <!-- Header CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#apps" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white/10 transition-colors">
+        Browse Suite
       </a>
-
-      <!-- Desktop Menu -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
-        <a href="#home" class="text-blue-600">Home</a>
-        <a href="#features" class="hover:text-blue-600 transition-colors">Why letmetech</a>
-        <a href="#apps" class="hover:text-blue-600 transition-colors">Our Apps</a>
-        <a href="#comparison" class="hover:text-blue-600 transition-colors">App Matrix</a>
-        <a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a>
-      </nav>
-
-      <!-- Header CTA -->
-      <div class="hidden md:flex items-center gap-3">
-        <a href="#apps" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-          Browse Suite
-        </a>
-        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">
-          Get Started
-        </a>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <a href="#contact" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">
+        Get Started
+      </a>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-3 shadow-lg">
-      <a href="#home" class="block py-2 text-sm font-semibold text-blue-600">Home</a>
-      <a href="#features" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">Why letmetech</a>
-      <a href="#apps" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">Our Apps (6)</a>
-      <a href="#comparison" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">App Matrix</a>
-      <a href="#faq" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">FAQ</a>
-      <div class="pt-3 border-t border-slate-100">
-        <a href="#contact" class="block w-full text-center py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm">
-          Request Demo / Contact Us
-        </a>
-      </div>
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-white/20 text-slate-700 hover:bg-white/10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-[#e0e3ef] border-t border-white/15 px-6 py-5 space-y-3 shadow-lg">
+    <a href="#home" class="block py-2 text-sm font-semibold text-blue-600">Home</a>
+    <a href="#features" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">Why letmetech</a>
+    <a href="#apps" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">Our Apps (6)</a>
+    <a href="#comparison" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">App Matrix</a>
+    <a href="#faq" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">FAQ</a>
+    <div class="pt-3 border-t border-white/15">
+      <a href="#contact" class="block w-full text-center py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm">
+        Request Demo / Contact Us
+      </a>
     </div>
-  </header>
+  </div>
+</header>
 
   <!-- Split WordPress Hero Section -->
   <section id="home" class="wp-hero-pattern border-b border-slate-200 py-16 sm:py-24">
@@ -766,27 +768,31 @@
   </section>
 
   <!-- WordPress Multi-Column Footer -->
-  <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+  <footer class="bg-[#e0e3ef]/95 text-slate-300 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
         <!-- Col 1: Brand -->
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-display font-extrabold text-lg">
-              L
-            </div>
-            <span class="font-display font-extrabold text-xl text-white">letmetech</span>
+            <a href="#" class="flex items-center gap-3 group">
+      <img
+        src="images/lmtlogo.png"
+        alt="LetMeTech Logo"
+        class="w-13 h-12 rounded-lg object-contain shadow-sm transition-transform duration-200 group-hover:scale-125"
+      />
+
+            <span class="font-display font-extrabold text-xl text-black">letmetech</span>
           </div>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+          <p class="text-sm text-black leading-relaxed mb-4">
             Building offline-first, privacy-focused mobile applications powered by practical edge AI for everyday life, health, education, and smart cities.
           </p>
-          <p class="text-xs text-slate-500">San Fernando City, Philippines</p>
+          <p class="text-xs text-black">San Fernando City, Philippines</p>
         </div>
 
         <!-- Col 2: Health & Lifestyle Apps -->
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Wellness &amp; Lifestyle</h4>
-          <ul class="space-y-2.5 text-sm text-slate-400">
+          <h4 class="font-display font-bold text-black text-sm uppercase tracking-wider mb-4">Wellness &amp; Lifestyle</h4>
+          <ul class="space-y-2.5 text-sm text-black">
             <li><button onclick="openAppModal('hydrAItion')" class="hover:text-white transition-colors">HydrAItion</button></li>
             <li><button onclick="openAppModal('osmocaire')" class="hover:text-white transition-colors">OSMOCaiRE</button></li>
             <li><button onclick="openAppModal('marriedLaife')" class="hover:text-white transition-colors">Married Laife</button></li>
@@ -796,10 +802,10 @@
 
         <!-- Col 3: Enterprise & Mobility -->
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Education &amp; Mobility</h4>
-          <ul class="space-y-2.5 text-sm text-slate-400">
-            <li><button onclick="openAppModal('lms')" class="hover:text-white transition-colors">letmetech LMS</button></li>
-            <li><button onclick="openAppModal('parkguide')" class="hover:text-white transition-colors">ParkGuide (ParkKing)</button></li>
+          <h4 class="font-display font-bold text-black text-sm uppercase tracking-wider mb-4">Education &amp; Mobility</h4>
+          <ul class="space-y-2.5 text-sm text-black">
+            <li><button onclick="openAppModal('lms')" class="hover:text-black transition-colors">letmetech LMS</button></li>
+            <li><button onclick="openAppModal('parkguide')" class="hover:text-black transition-colors">ParkGuide (ParkKing)</button></li>
             <li><a href="#comparison" class="hover:text-white transition-colors">Ecosystem Matrix</a></li>
             <li><a href="#faq" class="hover:text-white transition-colors">Pilot &amp; Deployment FAQ</a></li>
           </ul>
@@ -807,15 +813,15 @@
 
         <!-- Col 4: Contact -->
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Get in Touch</h4>
-          <p class="text-sm text-slate-400 mb-3">
+          <h4 class="font-display font-bold text-black text-sm uppercase tracking-wider mb-4">Get in Touch</h4>
+          <p class="text-sm text-black mb-3">
             Have a question or want to schedule a live product demo?
           </p>
-          <a href="mailto:avcanono@gmail.com" class="inline-block text-sm font-semibold text-blue-400 hover:text-blue-300 mb-4">
+          <a href="mailto:avcanono@gmail.com" class="inline-block text-sm font-semibold text-black hover:text-blue-300 mb-4">
             avcanono@gmail.com
           </a>
           <div>
-            <a href="#contact" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+            <a href="#contact" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-black hover:bg-blue-700 text-white text-xs font-bold transition-colors">
               Contact Us &rarr;
             </a>
           </div>
