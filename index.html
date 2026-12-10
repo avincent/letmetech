@@ -3,463 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>letmetech — Building Human-Centered AI & Mobile Experiences</title>
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Google Fonts: Inter & Plus Jakarta Sans -->
+  <title>letmetech — WordPress-Style Modern SaaS &amp; Mobile App Studio</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b',
+            wp: {
+              primary: '#2563eb',
+              dark: '#0f172a',
+              muted: '#475569',
+              light: '#f8fafc',
+              border: '#e2e8f0',
+              accent: '#0ea5e9',
             }
+          },
+          boxShadow: {
+            'wp-card': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            'wp-hover': '0 20px 35px -10px rgba(37, 99, 235, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
           }
         }
       }
-    };
+    }
   </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wp-hero-pattern {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .app-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+    }
+    .faq-content {
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-        </div>
-        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">
-          letme<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">tech</span>
-        </span>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#apps" class="hover:text-white transition-colors">Our Apps</a>
-        <a href="#philosophy" class="hover:text-white transition-colors">Philosophy</a>
-        <a href="#ecosystem" class="hover:text-white transition-colors">Ecosystem</a>
-        <a href="#contact" class="hover:text-white transition-colors">Partner With Us</a>
-      </nav>
-
-      <!-- CTA & Mobile Menu Button -->
-      <div class="flex items-center gap-3">
-        <a href="#apps" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all">
-          Explore Suite
-        </a>
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+  <!-- WordPress Top Utility / Announcement Bar -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2.5 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-600 text-white">NEW</span>
+        <span>2026 App Ecosystem Release — Offline-First AI &amp; Smart Mobility Suite</span>
+      </div>
+      <div class="flex items-center gap-5 text-slate-300">
+        <a href="mailto:avcanono@gmail.com" class="hover:text-white transition-colors">avcanono@gmail.com</a>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <a href="#contact" class="text-blue-400 hover:text-blue-300 font-medium transition-colors">Request Partner Demo &rarr;</a>
       </div>
     </div>
+  </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2">
-      <a href="#apps" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium">Our Apps</a>
-      <a href="#philosophy" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium">Philosophy</a>
-      <a href="#ecosystem" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium">Ecosystem</a>
-      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium">Partner With Us</a>
+  <!-- Primary WordPress Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-sm group-hover:bg-blue-700 transition-colors">
+          L
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 block leading-none">
+            letme<span class="text-blue-600">tech</span>
+          </span>
+          <span class="text-[11px] font-medium text-slate-500 tracking-wide">Mobile &amp; AI Solutions</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+        <a href="#home" class="text-blue-600">Home</a>
+        <a href="#features" class="hover:text-blue-600 transition-colors">Why letmetech</a>
+        <a href="#apps" class="hover:text-blue-600 transition-colors">Our Apps</a>
+        <a href="#comparison" class="hover:text-blue-600 transition-colors">App Matrix</a>
+        <a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#apps" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+          Browse Suite
+        </a>
+        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">
+          Get Started
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-3 shadow-lg">
+      <a href="#home" class="block py-2 text-sm font-semibold text-blue-600">Home</a>
+      <a href="#features" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">Why letmetech</a>
+      <a href="#apps" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">Our Apps (6)</a>
+      <a href="#comparison" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">App Matrix</a>
+      <a href="#faq" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-600">FAQ</a>
+      <div class="pt-3 border-t border-slate-100">
+        <a href="#contact" class="block w-full text-center py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm">
+          Request Demo / Contact Us
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-32 lg:pb-36 overflow-hidden">
-    <!-- Ambient Background Glows -->
-    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-80 bg-indigo-600/20 blur-[130px] rounded-full"></div>
-    <div class="pointer-events-none absolute top-40 right-0 w-72 h-72 bg-cyan-500/15 blur-[110px] rounded-full"></div>
+  <!-- Split WordPress Hero Section -->
+  <section id="home" class="wp-hero-pattern border-b border-slate-200 py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            Human-Centered Mobile &amp; Edge-AI Ecosystem
+          </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-      <!-- Startup Pill Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs sm:text-sm font-medium text-cyan-300 mb-6 shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-        Next-Gen Mobile Software Studio • Privacy-First & AI-Powered
-      </div>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-slate-900 leading-[1.15] tracking-tight mb-6">
+            Smart Mobile Apps Built for <span class="text-blue-600">Everyday Life, Health &amp; Mobility.</span>
+          </h1>
 
-      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.1]">
-        Technology That <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-300">Cares, Connects & Empowers</span>
-      </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+            <strong>letmetech</strong> designs and builds purposeful, offline-capable mobile applications—combining on-device AI, privacy-first architecture, and intuitive experiences across wellness, relationships, faith, education, and smart city parking.
+          </p>
 
-      <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        At <strong class="text-slate-200 font-semibold">letmetech</strong>, we craft purposeful mobile applications spanning personal health, spiritual growth, stronger relationships, and modern education—built with on-device intelligence and offline resilience.
-      </p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+            <a href="#apps" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition-all">
+              Explore All 6 Applications
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm shadow-sm transition-all">
+              Schedule a Live Walkthrough
+            </a>
+          </div>
 
-      <!-- Hero Action Buttons -->
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#apps" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-base shadow-xl shadow-indigo-600/25 transition-all">
-          Discover Our 6 Flagship Apps
-        </a>
-        <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold text-base transition-all">
-          Request Early Access & Demos
-        </a>
-      </div>
-
-      <!-- Key Metrics Bar -->
-      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">6</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1">Flagship Mobile Platforms</div>
+          <!-- Trust / Key Metrics Strip -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-200/80 max-w-lg">
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">6</p>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">Flagship Mobile Apps</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-blue-600">100%</p>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">Offline-First Ready</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Edge AI</p>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">Privacy by Design</p>
+            </div>
+          </div>
         </div>
-        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-cyan-400">Offline-First</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1">Resilient Local Architecture</div>
-        </div>
-        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-400">Edge AI</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1">Smart On-Device Companions</div>
-        </div>
-        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">100%</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1">Privacy-by-Design Focus</div>
+
+        <!-- Right Visual Showcase Card (Classic WordPress SaaS Mockup Card) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-wp-card p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">letmetech App Launcher</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center font-bold">H</div>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">HydrAItion</p>
+                    <p class="text-xs text-slate-500">Adaptive Hydration &amp; Wellness</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Active</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold">O</div>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">OSMOCaiRE</p>
+                    <p class="text-xs text-slate-500">Renal Nutrition &amp; On-Device AI</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold">Edge AI</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">P</div>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">ParkGuide (ParkKing)</p>
+                    <p class="text-xs text-slate-500">Smart Parking &amp; Arrival Holds</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Live</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 pt-2">
+                <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100 text-center">
+                  <p class="text-xs font-bold text-slate-900">Married Laife</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Couples</p>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100 text-center">
+                  <p class="text-xs font-bold text-slate-900">bAIble</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Scripture AI</p>
+                </div>
+                <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-center">
+                  <p class="text-xs font-bold text-slate-900">LMS</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Learning</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Flagship Mobile Apps Showcase -->
-  <section id="apps" class="py-20 sm:py-28 border-t border-slate-900 bg-slate-950/50">
+  <!-- WordPress 3-Column Icon Feature Box Section -->
+  <section id="features" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Product Portfolio</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-            Our Mobile App Suite
-          </h2>
-          <p class="text-slate-400 mt-3 max-w-2xl text-base sm:text-lg">
-            Purpose-built mobile solutions designed to elevate daily habits, clinical wellness, faith, relationships, and learning.
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Core Architecture</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">
+          Engineered for Real-World Reliability
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Every letmetech product is crafted on three foundational pillars so users stay productive and protected—even with weak or zero connectivity.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-6 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-3">On-Device Edge AI</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Lightweight vision and language intelligence runs directly on mobile hardware—delivering instant meal scans, scripture insights, and habit coaching with zero cloud lag.
           </p>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="filterContainer" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition-all">
+        <!-- Feature 2 -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-6 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Offline-First &amp; Local Sync</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Designed for clinics, schools, commuters, and travelers. Log data offline anytime and synchronize seamlessly over encrypted local Wi-Fi or intermittent mobile data.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-6 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Privacy by Design</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            From auto-expiring privacy-blurred parking snapshots to local-first patient and couple records, sensitive personal data remains strictly under user control.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WordPress Filterable Portfolio / Product Grid -->
+  <section id="apps" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading & Category Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Product Portfolio</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+            Our Mobile Application Suite
+          </h2>
+        </div>
+
+        <!-- WordPress-Style Category Filter Tabs -->
+        <div id="filterBar" class="flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white transition-all">
             All Apps (6)
           </button>
-          <button data-filter="health" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
-            Health & Wellness
+          <button data-filter="health" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Health &amp; Wellness
           </button>
-          <button data-filter="lifestyle" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
-            Faith & Relationships
+          <button data-filter="lifestyle" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Faith &amp; Relationships
           </button>
-          <button data-filter="education" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
-            Education & Mobility
+          <button data-filter="education" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Education
+          </button>
+          <button data-filter="mobility" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Smart Mobility
           </button>
         </div>
       </div>
 
-      <!-- Apps Grid -->
-      <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <!-- 6-Card Grid with WordPress Featured Banner Headers -->
+      <div id="appGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
         <!-- 1. HydrAItion -->
-        <article data-category="health" class="app-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+        <article data-category="health" class="app-card bg-white rounded-2xl border border-slate-200 shadow-wp-card hover:shadow-wp-hover overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            <!-- Featured Banner Header -->
+            <div class="h-36 bg-gradient-to-r from-sky-500 to-blue-600 p-6 flex items-between justify-between relative overflow-hidden">
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  Health &amp; Wellness
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white">HydrAItion</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center relative z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-                Smart Wellness
-              </span>
             </div>
-
-            <h3 class="font-display font-bold text-2xl text-white mt-6 group-hover:text-cyan-300 transition-colors">
-              HydrAItion
-            </h3>
-            <p class="text-sm font-medium text-cyan-400 mt-1">Adaptive AI Hydration & Electrolyte Coach</p>
-            <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-              Goes beyond generic water reminders. HydrAItion dynamically tailors daily fluid and electrolyte targets using local weather, activity intensity, and gentle behavioral nudges.
-            </p>
-
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                Climate & activity-aware hydration pacing
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                One-tap beverage logging & streak insights
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                Smart, non-intrusive reminder windows
-              </li>
-            </ul>
+            <!-- Card Body -->
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-600 mb-2">Intelligent Daily Hydration</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                AI-powered hydration companion that adapts fluid goals to your daily activity, local climate, and wellness routines—keeping healthy habits effortless without notification fatigue.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Dynamic daily fluid intake pacing</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> One-tap beverage logging &amp; streak insights</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Offline-ready widget &amp; gentle smart nudges</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">iOS & Android</span>
-            <button onclick="openAppModal('hydraition')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
-              View Details
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">iOS &amp; Android</span>
+            <button onclick="openAppModal('hydrAItion')" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              View Details <span>&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 2. Married Laife -->
-        <article data-category="lifestyle" class="app-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-rose-500/50 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+        <article data-category="lifestyle" class="app-card bg-white rounded-2xl border border-slate-200 shadow-wp-card hover:shadow-wp-hover overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-lg shadow-rose-500/20">
-                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            <div class="h-36 bg-gradient-to-r from-rose-500 to-pink-600 p-6 flex items-between justify-between relative overflow-hidden">
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  Relationships
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white">Married Laife</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center relative z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/20">
-                Relationships
-              </span>
             </div>
-
-            <h3 class="font-display font-bold text-2xl text-white mt-6 group-hover:text-rose-300 transition-colors">
-              Married Laife
-            </h3>
-            <p class="text-sm font-medium text-rose-400 mt-1">AI-Assisted Couple Companion & Shared Planner</p>
-            <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-              Helps couples stay emotionally connected amidst busy routines through thoughtful daily check-ins, shared goals, date-night prompts, and constructive communication tools.
-            </p>
-
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                Guided daily couple pulse & appreciation prompts
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                Shared milestones, date ideas & family planner
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                Private, encrypted space built just for two
-              </li>
-            </ul>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">AI-Guided Marriage Companion</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                A private, shared space for couples to nurture deeper communication, align household rhythms, celebrate milestones, and receive thoughtful conversation prompts.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">&#10003;</span> Daily couple check-ins &amp; guided reflections</li>
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">&#10003;</span> Shared goals, date planner &amp; memory vault</li>
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">&#10003;</span> End-to-end private couple workspace</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">iOS & Android</span>
-            <button onclick="openAppModal('marriedlaife')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-400 hover:text-rose-300 transition-colors">
-              View Details
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">iOS &amp; Android</span>
+            <button onclick="openAppModal('marriedLaife')" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              View Details <span>&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 3. bAIble -->
-        <article data-category="lifestyle" class="app-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+        <article data-category="lifestyle" class="app-card bg-white rounded-2xl border border-slate-200 shadow-wp-card hover:shadow-wp-hover overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
-                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            <div class="h-36 bg-gradient-to-r from-amber-500 to-orange-600 p-6 flex items-between justify-between relative overflow-hidden">
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  Faith &amp; Study
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white">bAIble</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center relative z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                Faith & Study
-              </span>
             </div>
-
-            <h3 class="font-display font-bold text-2xl text-white mt-6 group-hover:text-amber-300 transition-colors">
-              bAIble
-            </h3>
-            <p class="text-sm font-medium text-amber-400 mt-1">Scripture-Grounded Study & Devotional Companion</p>
-            <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-              Combines offline scripture reading with citation-backed contextual insights, historical background, and personalized devotional plans tailored to life's seasons.
-            </p>
-
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                Verse-cited contextual Q&A and cross-references
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                Offline Bible translations, highlights & prayer journal
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                Guided daily devotionals & reading plans
-              </li>
-            </ul>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Context-Aware Scripture Companion</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Explore Scripture with semantic verse search, historical context, personalized devotionals, and offline study tools designed for daily reflection and small-group study.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">&#10003;</span> Cited passage explanations &amp; cross-references</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">&#10003;</span> Personalized daily devotional reading plans</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">&#10003;</span> Full offline Bible access &amp; journal notes</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">iOS & Android</span>
-            <button onclick="openAppModal('baible')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">
-              View Details
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">iOS &amp; Android</span>
+            <button onclick="openAppModal('baible')" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              View Details <span>&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 4. OSMOCaiRE -->
-        <article data-category="health" class="app-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+        <article data-category="health" class="app-card bg-white rounded-2xl border border-slate-200 shadow-wp-card hover:shadow-wp-hover overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            <div class="h-36 bg-gradient-to-r from-teal-600 to-emerald-600 p-6 flex items-between justify-between relative overflow-hidden">
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  Clinical &amp; Renal Care
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white">OSMOCaiRE</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center relative z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
-                Clinical Care
-              </span>
             </div>
-
-            <h3 class="font-display font-bold text-2xl text-white mt-6 group-hover:text-emerald-300 transition-colors">
-              OSMOCaiRE
-            </h3>
-            <p class="text-sm font-medium text-emerald-400 mt-1">Offline-First Renal & Fluid Nutrition Companion</p>
-            <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-              Designed for patients managing fluid, sodium, and kidney-friendly nutrition—featuring on-device AI meal scanning, vitals logging, and encrypted local Wi-Fi clinic syncing.
-            </p>
-
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                On-device AI meal scanning for sodium & fluid balance
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Calm daily intake & vitals tracking without internet
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Local Wi-Fi sync to healthcare provider dashboards
-              </li>
-            </ul>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-600 mb-2">Offline-First Renal &amp; Fluid AI</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Built for individuals managing fluid, sodium, and kidney-friendly nutrition—combining on-device AI meal scanning, gentle vitals logging, and local Wi-Fi provider syncing.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">&#10003;</span> On-device AI meal scan for sodium &amp; fluids</li>
+                <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">&#10003;</span> Encrypted local Wi-Fi sync to clinic dashboards</li>
+                <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">&#10003;</span> 100% offline capable with private PHI storage</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">Mobile + Clinic Sync</span>
-            <button onclick="openAppModal('osmocaire')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
-              View Details
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Mobile + Clinic Sync</span>
+            <button onclick="openAppModal('osmocaire')" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              View Details <span>&rarr;</span>
             </button>
           </div>
         </article>
 
-        <!-- 5. LMS (Learning Management System) -->
-        <article data-category="education" class="app-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+        <!-- 5. letmetech LMS -->
+        <article data-category="education" class="app-card bg-white rounded-2xl border border-slate-200 shadow-wp-card hover:shadow-wp-hover overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            <div class="h-36 bg-gradient-to-r from-indigo-600 to-violet-600 p-6 flex items-between justify-between relative overflow-hidden">
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  EdTech Platform
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white">letmetech LMS</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center relative z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
-                EdTech Mobile
-              </span>
             </div>
-
-            <h3 class="font-display font-bold text-2xl text-white mt-6 group-hover:text-indigo-300 transition-colors">
-              letmetech LMS
-            </h3>
-            <p class="text-sm font-medium text-indigo-400 mt-1">Mobile-First Adaptive Learning Management System</p>
-            <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-              Built for schools, training centers, and modern learners—delivering bite-sized modules, offline lesson caching, automated assessments, and streamlined educator analytics.
-            </p>
-
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
-                Offline-ready lessons, quizzes & progress sync
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
-                AI-assisted study summaries & competency tracking
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
-                Low-admin workflows for teachers & coordinators
-              </li>
-            </ul>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">Mobile-First Learning Management</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                A modern learning management system built for schools, training centers, and organizations—delivering downloadable lessons, adaptive quizzes, and real-time analytics.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">&#10003;</span> Offline lesson caching for low-bandwidth areas</li>
+                <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">&#10003;</span> AI-assisted quiz generation &amp; study summaries</li>
+                <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">&#10003;</span> Automated educator progress &amp; mastery reports</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">Mobile + Web Portal</span>
-            <button onclick="openAppModal('lms')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
-              View Details
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Mobile &amp; Web</span>
+            <button onclick="openAppModal('lms')" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              View Details <span>&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 6. ParkGuide (ParkKing) -->
-        <article data-category="education" class="app-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-sky-500/50 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+        <article data-category="mobility" class="app-card bg-white rounded-2xl border border-slate-200 shadow-wp-card hover:shadow-wp-hover overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20">
-                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            <div class="h-36 bg-gradient-to-r from-blue-700 to-cyan-600 p-6 flex items-between justify-between relative overflow-hidden">
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  Smart Mobility
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white">ParkGuide</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center relative z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
-                Smart Mobility
-              </span>
             </div>
-
-            <h3 class="font-display font-bold text-2xl text-white mt-6 group-hover:text-sky-300 transition-colors">
-              ParkGuide
-            </h3>
-            <p class="text-sm font-medium text-sky-400 mt-1">Privacy-First Smart Parking & Arrival Hold Platform</p>
-            <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
-              Connects drivers with real-time parking spots across commercial lots and city zones—featuring auto-expiring privacy-blurred bay snapshots, wallet holds, and operator dashboards.
-            </p>
-
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                Privacy-blurred bay snapshots that auto-expire
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                Integrated driver wallet & short arrival holds
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                Role-restricted live CCTV & pricing tools for lot owners
-              </li>
-            </ul>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Smart Urban Parking &amp; Lot Suite</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Connects drivers with real-time parking spots via auto-expiring, privacy-blurred bay snapshots and wallet arrival holds—paired with an operator pricing and revenue dashboard.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Auto-expiring privacy-blurred bay snapshots</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Integrated driver wallet &amp; short arrival holds</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Lot vendor pricing dashboard &amp; role-locked CCTV</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">Driver App + Vendor Portal</span>
-            <button onclick="openAppModal('parkguide')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors">
-              View Details
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Driver App + Vendor Web</span>
+            <button onclick="openAppModal('parkguide')" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              View Details <span>&rarr;</span>
             </button>
           </div>
         </article>
@@ -468,238 +559,307 @@
     </div>
   </section>
 
-  <!-- Core Engineering Philosophy Section -->
-  <section id="philosophy" class="py-20 sm:py-28 border-t border-slate-900">
+  <!-- WordPress Ecosystem Comparison Table -->
+  <section id="comparison" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Why letmetech</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
-          Built for Real-World Conditions
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Platform Overview</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-3">
+          Ecosystem Comparison Matrix
         </h2>
-        <p class="text-slate-400 mt-4 text-base sm:text-lg">
-          Great software shouldn't break when signal drops or compromise personal privacy. Every letmetech application is engineered around three core principles.
+        <p class="text-sm sm:text-base text-slate-600">
+          Compare target audiences, core AI capabilities, and connectivity architecture across all six letmetech products.
         </p>
       </div>
 
-      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        <div class="p-7 rounded-3xl bg-slate-900/50 border border-slate-800">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white">Privacy & Sovereignty First</h3>
-          <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-            Whether tracking renal vitals in OSMOCaiRE or couple reflections in Married Laife, sensitive data stays encrypted and under user control.
-          </p>
-        </div>
-
-        <div class="p-7 rounded-3xl bg-slate-900/50 border border-slate-800">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white">Offline-First & Local Sync</h3>
-          <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-            Designed for regions with intermittent connectivity—supporting full offline usability and direct local Wi-Fi syncing where needed.
-          </p>
-        </div>
-
-        <div class="p-7 rounded-3xl bg-slate-900/50 border border-slate-800">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white">Practical On-Device AI</h3>
-          <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-            Purposeful intelligence that reduces friction—from meal recognition and hydration pacing to scripture citations and adaptive quizzes.
-          </p>
-        </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-wp-card">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+              <th class="py-4 px-6 font-bold">Application</th>
+              <th class="py-4 px-6 font-bold">Primary Audience</th>
+              <th class="py-4 px-6 font-bold">Core AI / Smart Capability</th>
+              <th class="py-4 px-6 font-bold">Connectivity Mode</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm bg-white">
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-4 px-6 font-bold text-slate-900">HydrAItion</td>
+              <td class="py-4 px-6 text-slate-600">Everyday wellness &amp; active users</td>
+              <td class="py-4 px-6 text-slate-600">Adaptive fluid goal pacing &amp; smart reminders</td>
+              <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Offline + Cloud Sync</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-4 px-6 font-bold text-slate-900">Married Laife</td>
+              <td class="py-4 px-6 text-slate-600">Married &amp; engaged couples</td>
+              <td class="py-4 px-6 text-slate-600">Guided relationship prompts &amp; shared planning</td>
+              <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">Encrypted Cloud Sync</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-4 px-6 font-bold text-slate-900">bAIble</td>
+              <td class="py-4 px-6 text-slate-600">Readers, churches &amp; study groups</td>
+              <td class="py-4 px-6 text-slate-600">Semantic Scripture search &amp; cited study context</td>
+              <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Offline Scripture + AI</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-4 px-6 font-bold text-slate-900">OSMOCaiRE</td>
+              <td class="py-4 px-6 text-slate-600">Renal, fluid &amp; sodium-care patients</td>
+              <td class="py-4 px-6 text-slate-600">On-device meal scanning &amp; clinical trend pacing</td>
+              <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold">Offline-First + Local Wi-Fi</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-4 px-6 font-bold text-slate-900">letmetech LMS</td>
+              <td class="py-4 px-6 text-slate-600">Schools, educators &amp; learners</td>
+              <td class="py-4 px-6 text-slate-600">Adaptive assessments &amp; automated progress insights</td>
+              <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Offline Caching + Web</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-4 px-6 font-bold text-slate-900">ParkGuide (ParkKing)</td>
+              <td class="py-4 px-6 text-slate-600">Urban drivers &amp; commercial lot operators</td>
+              <td class="py-4 px-6 text-slate-600">Privacy-blurred bay snapshots &amp; wallet arrival holds</td>
+              <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold">Real-Time Edge + Mobile</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- Ecosystem Quick Comparison Banner -->
-  <section id="ecosystem" class="py-16 sm:py-24 border-t border-slate-900 bg-gradient-to-b from-slate-950 to-indigo-950/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-10 lg:p-12 shadow-2xl">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-800">
-          <div>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">The letmetech App Matrix</h2>
-            <p class="text-slate-400 text-sm sm:text-base mt-1">A unified overview of our mobile platforms and target communities.</p>
-          </div>
-          <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition-colors">
-            Schedule a Product Walkthrough
-          </a>
-        </div>
-
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[640px]">
-            <thead>
-              <tr class="text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
-                <th class="py-3.5 pr-4">Application</th>
-                <th class="py-3.5 px-4">Domain</th>
-                <th class="py-3.5 px-4">Core AI / Tech Capability</th>
-                <th class="py-3.5 pl-4">Primary Users</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/70 text-sm">
-              <tr>
-                <td class="py-4 pr-4 font-bold text-cyan-400">HydrAItion</td>
-                <td class="py-4 px-4 text-slate-300">Daily Wellness</td>
-                <td class="py-4 px-4 text-slate-400">Adaptive fluid & electrolyte pacing</td>
-                <td class="py-4 pl-4 text-slate-300">Everyday individuals & athletes</td>
-              </tr>
-              <tr>
-                <td class="py-4 pr-4 font-bold text-rose-400">Married Laife</td>
-                <td class="py-4 px-4 text-slate-300">Relationships</td>
-                <td class="py-4 px-4 text-slate-400">Guided couple check-ins & shared planner</td>
-                <td class="py-4 pl-4 text-slate-300">Married & engaged couples</td>
-              </tr>
-              <tr>
-                <td class="py-4 pr-4 font-bold text-amber-400">bAIble</td>
-                <td class="py-4 px-4 text-slate-300">Faith & Devotion</td>
-                <td class="py-4 px-4 text-slate-400">Citation-backed scripture study & offline reading</td>
-                <td class="py-4 pl-4 text-slate-300">Believers, study groups & ministries</td>
-              </tr>
-              <tr>
-                <td class="py-4 pr-4 font-bold text-emerald-400">OSMOCaiRE</td>
-                <td class="py-4 px-4 text-slate-300">Renal & Clinical Health</td>
-                <td class="py-4 px-4 text-slate-400">On-device AI meal scan & local Wi-Fi clinic sync</td>
-                <td class="py-4 pl-4 text-slate-300">Kidney/fluid patients & care teams</td>
-              </tr>
-              <tr>
-                <td class="py-4 pr-4 font-bold text-indigo-400">letmetech LMS</td>
-                <td class="py-4 px-4 text-slate-300">Education & Training</td>
-                <td class="py-4 px-4 text-slate-400">Offline lesson caching & adaptive assessments</td>
-                <td class="py-4 pl-4 text-slate-300">Schools, educators & students</td>
-              </tr>
-              <tr>
-                <td class="py-4 pr-4 font-bold text-sky-400">ParkGuide</td>
-                <td class="py-4 px-4 text-slate-300">Smart Urban Mobility</td>
-                <td class="py-4 px-4 text-slate-400">Auto-expiring blurred bay snapshots & arrival holds</td>
-                <td class="py-4 pl-4 text-slate-300">Everyday drivers & lot operators</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / Early Access Section -->
-  <section id="contact" class="py-20 sm:py-28 border-t border-slate-900">
+  <!-- WordPress FAQ Accordion Section -->
+  <section id="faq" class="py-20 bg-slate-50 border-b border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 p-8 sm:p-12 shadow-2xl">
-        <div class="text-center max-w-xl mx-auto">
-          <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Connect With Us</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
-            Build, Pilot, or Invest with letmetech
-          </h2>
-          <p class="text-slate-400 mt-3 text-sm sm:text-base">
-            Interested in beta testing HydrAItion, Married Laife, bAIble, OSMOCaiRE, ParkGuide, or deploying our LMS? Send us a message below.
-          </p>
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Common Questions</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-display font-bold text-slate-900 text-base">
+            <span>Can organizations or clinics pilot OSMOCaiRE, ParkGuide, or letmetech LMS?</span>
+            <span class="faq-icon text-blue-600 text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-panel hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+            Yes. We offer structured pilot deployments for healthcare clinics, schools, and commercial parking operators—complete with onboarding, local Wi-Fi dashboard configuration, and custom reporting.
+          </div>
         </div>
 
-        <form id="contactForm" class="mt-8 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Name</label>
-              <input type="text" id="name" required placeholder="Alex Reyes" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors" />
-            </div>
-            <div>
-              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Email Address</label>
-              <input type="email" id="email" required placeholder="alex@organization.com" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors" />
-            </div>
-          </div>
-
-          <div>
-            <label for="appInterest" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">App or Partnership Area</label>
-            <select id="appInterest" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-indigo-500 transition-colors">
-              <option value="All Apps / General Inquiry">All Apps / General Startup Inquiry</option>
-              <option value="HydrAItion">HydrAItion — AI Hydration & Wellness</option>
-              <option value="Married Laife">Married Laife — Couple Companion</option>
-              <option value="bAIble">bAIble — Scripture Study & Devotion</option>
-              <option value="OSMOCaiRE">OSMOCaiRE — Renal & Fluid Health Companion</option>
-              <option value="letmetech LMS">letmetech LMS — Learning Management System</option>
-              <option value="ParkGuide">ParkGuide — Smart City Parking & Arrival Holds</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Message</label>
-            <textarea id="message" rows="3" required placeholder="Tell us about your pilot, feedback, or partnership goals..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"></textarea>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-base shadow-lg shadow-indigo-600/25 transition-all">
-            Send Inquiry to letmetech
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-display font-bold text-slate-900 text-base">
+            <span>How does offline-first AI work without constant internet?</span>
+            <span class="faq-icon text-blue-600 text-xl font-bold transition-transform">+</span>
           </button>
-        </form>
+          <div class="faq-panel hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+            Core models, nutritional lookup databases, Bible texts, and cached LMS modules are stored locally on the user's device. Data syncs automatically when internet or local clinic Wi-Fi becomes available.
+          </div>
+        </div>
 
-        <!-- Inline Confirmation Banner (replaces alert()) -->
-        <div id="formFeedback" class="hidden mt-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm text-center">
-          Thank you! Your inquiry has been received by the <strong>letmetech</strong> team. We will get back to you shortly.
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-display font-bold text-slate-900 text-base">
+            <span>How does ParkGuide protect driver and lot privacy?</span>
+            <span class="faq-icon text-blue-600 text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-panel hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+            Drivers only see privacy-blurred bay availability snapshots that automatically expire after a short window, while live CCTV feeds remain strictly locked to authorized lot owners and security personnel.
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-900 py-10 bg-slate-950">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-      <div class="flex items-center gap-2">
-        <span class="font-display font-bold text-white text-base">letmetech</span>
-        <span>• Crafting Purposeful Mobile & AI Software</span>
+  <!-- WordPress Split Contact & Inquiry Section (Sends directly to avcanono@gmail.com) -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Contact Info Column -->
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Contact &amp; Partnerships</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">
+            Let’s Build or Pilot Together
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+            Interested in early access, institutional deployment, parking lot onboarding, or investor collaboration? Send us a message and it will go straight to our team inbox.
+          </p>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Direct Email</p>
+                <a href="mailto:avcanono@gmail.com" class="text-sm font-bold text-slate-900 hover:text-blue-600">avcanono@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Supported Platforms</p>
+                <p class="text-sm font-bold text-slate-900">iOS, Android, Offline Local Wi-Fi &amp; Web Dashboards</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right WordPress Form Card -->
+        <div class="lg:col-span-7">
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-wp-card">
+            <form id="contactForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Full Name</label>
+                  <input type="text" id="name" required placeholder="Juan Dela Cruz"
+                    class="w-full px-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Email Address</label>
+                  <input type="email" id="email" required placeholder="you@organization.com"
+                    class="w-full px-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="appInterest" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Application / Inquiry Topic</label>
+                <select id="appInterest"
+                  class="w-full px-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
+                  <option value="Full letmetech Ecosystem">Full letmetech Ecosystem</option>
+                  <option value="HydrAItion">HydrAItion — Smart Hydration App</option>
+                  <option value="Married Laife">Married Laife — Couples Companion</option>
+                  <option value="bAIble">bAIble — AI Scripture Study</option>
+                  <option value="OSMOCaiRE">OSMOCaiRE — Renal &amp; Fluid Health AI</option>
+                  <option value="letmetech LMS">letmetech LMS — Learning Management</option>
+                  <option value="ParkGuide (ParkKing)">ParkGuide (ParkKing) — Smart Parking Suite</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Message</label>
+                <textarea id="message" rows="4" required placeholder="Tell us about your team, clinic, school, or parking lot..."
+                  class="w-full px-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"></textarea>
+              </div>
+
+              <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                Send Message to letmetech
+              </button>
+            </form>
+
+            <!-- Inline Confirmation Banner -->
+            <div id="formFeedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm text-center">
+              Thank you! Your inquiry has been sent to <strong>avcanono@gmail.com</strong>.
+            </div>
+          </div>
+        </div>
       </div>
-      <div>
-        &copy; <span id="year"></span> letmetech Inc. All rights reserved.
+    </div>
+  </section>
+
+  <!-- WordPress Multi-Column Footer -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Col 1: Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-display font-extrabold text-lg">
+              L
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">letmetech</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Building offline-first, privacy-focused mobile applications powered by practical edge AI for everyday life, health, education, and smart cities.
+          </p>
+          <p class="text-xs text-slate-500">San Fernando City, Philippines</p>
+        </div>
+
+        <!-- Col 2: Health & Lifestyle Apps -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Wellness &amp; Lifestyle</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="openAppModal('hydrAItion')" class="hover:text-white transition-colors">HydrAItion</button></li>
+            <li><button onclick="openAppModal('osmocaire')" class="hover:text-white transition-colors">OSMOCaiRE</button></li>
+            <li><button onclick="openAppModal('marriedLaife')" class="hover:text-white transition-colors">Married Laife</button></li>
+            <li><button onclick="openAppModal('baible')" class="hover:text-white transition-colors">bAIble</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Enterprise & Mobility -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Education &amp; Mobility</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="openAppModal('lms')" class="hover:text-white transition-colors">letmetech LMS</button></li>
+            <li><button onclick="openAppModal('parkguide')" class="hover:text-white transition-colors">ParkGuide (ParkKing)</button></li>
+            <li><a href="#comparison" class="hover:text-white transition-colors">Ecosystem Matrix</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">Pilot &amp; Deployment FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Get in Touch</h4>
+          <p class="text-sm text-slate-400 mb-3">
+            Have a question or want to schedule a live product demo?
+          </p>
+          <a href="mailto:avcanono@gmail.com" class="inline-block text-sm font-semibold text-blue-400 hover:text-blue-300 mb-4">
+            avcanono@gmail.com
+          </a>
+          <div>
+            <a href="#contact" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+              Contact Us &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="year"></span> letmetech. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#home" class="hover:text-slate-300 transition-colors">Back to Top</a>
+          <a href="#apps" class="hover:text-slate-300 transition-colors">Applications</a>
+          <a href="#contact" class="hover:text-slate-300 transition-colors">Support</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive App Details Modal -->
-  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-    <div class="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-2xl">
-      <button onclick="closeAppModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition-colors">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+  <!-- WordPress-Style App Detail Lightbox Modal -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeAppModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">
+        &#10005;
       </button>
-
-      <div id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 mb-3">
-        Category
+      <span id="modalTag" class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-700 mb-3"></span>
+      <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-3"></h3>
+      <p id="modalDesc" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4 mb-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Highlights</p>
+        <ul id="modalBullets" class="space-y-2 text-sm text-slate-700"></ul>
       </div>
-      <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-white">
-        App Title
-      </h3>
-      <p id="modalTagline" class="text-sm font-medium text-cyan-400 mt-1">
-        Tagline
-      </p>
-      <p id="modalDescription" class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
-        Detailed description.
-      </p>
-
-      <div class="mt-6">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Highlights</h4>
-        <ul id="modalHighlights" class="space-y-2.5 text-sm text-slate-200"></ul>
-      </div>
-
-      <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href="#contact" onclick="selectAppInForm()" class="flex-1 text-center py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
-          Request Demo / Beta Access
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="modalCta" href="#contact" onclick="closeAppModal()" class="flex-1 text-center py-3 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors">
+          Request Access / Demo
         </a>
-        <button onclick="closeAppModal()" class="py-3 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors">
+        <button onclick="closeAppModal()" class="py-3 px-5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
           Close
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Interactive Scripts -->
+  <!-- Interactive JavaScript -->
   <script>
-    // Set current copyright year
+    // Dynamic Copyright Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Mobile Menu Toggle
@@ -709,26 +869,33 @@
       mobileMenu.classList.toggle('hidden');
     });
 
+    // FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = !panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      icon.textContent = isOpen ? '+' : '−';
+    }
+
     // Category Filter Logic
     const filterButtons = document.querySelectorAll('.filter-btn');
     const appCards = document.querySelectorAll('.app-card');
 
-    filterButtons.forEach(btn => {
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
+        const selected = btn.getAttribute('data-filter');
 
-        // Update active button styles
-        filterButtons.forEach(b => {
-          b.classList.remove('bg-indigo-600', 'text-white');
-          b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-blue-600', 'text-white', 'font-bold');
+          b.classList.add('text-slate-600', 'font-semibold');
         });
-        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
-        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.add('active', 'bg-blue-600', 'text-white', 'font-bold');
+        btn.classList.remove('text-slate-600', 'font-semibold');
 
-        // Filter app cards
-        appCards.forEach(card => {
+        appCards.forEach((card) => {
           const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
+          if (selected === 'all' || category === selected) {
             card.classList.remove('hidden');
           } else {
             card.classList.add('hidden');
@@ -737,106 +904,95 @@
       });
     });
 
-    // App Details Data for Modal
+    // App Details Data for Lightbox Modal
     const appData = {
-      hydraition: {
-        badge: 'Smart Wellness • iOS & Android',
+      hydrAItion: {
+        tag: 'Health & Wellness',
         title: 'HydrAItion',
-        tagline: 'Adaptive AI Hydration & Electrolyte Coach',
-        description: 'HydrAItion transforms daily hydration from a repetitive chore into an intuitive, personalized habit. By factoring in ambient temperature, physical exertion, and personal goals, it calculates ideal intake pacing throughout the day.',
-        highlights: [
-          'Dynamic hydration targets adjusted for heat, humidity, and workouts',
-          'Quick-log presets for water, electrolytes, coffee, and tea with net-hydration scoring',
-          'Gentle, context-aware reminders that respect sleep and focus hours',
-          'Works seamlessly offline with visual weekly & monthly habit trends'
+        desc: 'HydrAItion personalizes daily hydration targets using on-device behavioral modeling—adapting to your schedule, activity level, and local weather without intrusive spam.',
+        bullets: [
+          'Adaptive daily fluid goals tailored to lifestyle and climate',
+          'Quick-tap drink presets with electrolyte & caffeine awareness',
+          'Offline-ready widget and calm smart reminders'
         ],
         selectValue: 'HydrAItion'
       },
-      marriedlaife: {
-        badge: 'Relationships • iOS & Android',
+      marriedLaife: {
+        tag: 'Relationships & Family',
         title: 'Married Laife',
-        tagline: 'AI-Assisted Couple Companion & Shared Planner',
-        description: 'Built to help couples nurture intentionality in everyday marriage. Married Laife pairs meaningful daily conversation starters with shared calendars, milestone reminders, and private gratitude notes.',
-        highlights: [
-          'Daily two-minute emotional check-ins and thoughtful prompts',
-          'Shared bucket list, date-night generator, and anniversary countdowns',
-          'Constructive reflection tools to navigate busy seasons together',
-          'End-to-end private couple workspace with zero public social noise'
+        desc: 'Married Laife helps couples stay deeply connected through intentional daily check-ins, shared life planning, and private milestone journaling.',
+        bullets: [
+          'Guided conversation starters & weekly relationship reflections',
+          'Shared calendar, date night ideas, and household goals',
+          'Encrypted private couple space with zero public feeds'
         ],
         selectValue: 'Married Laife'
       },
       baible: {
-        badge: 'Faith & Study • iOS & Android',
+        tag: 'Faith & Study',
         title: 'bAIble',
-        tagline: 'Scripture-Grounded Study & Devotional Companion',
-        description: 'bAIble empowers deeper Bible engagement by pairing fast offline scripture access with AI-assisted historical context, cross-reference discovery, and guided devotionals anchored directly in biblical text.',
-        highlights: [
-          'Citation-backed answers linking directly to relevant verses and passages',
-          'Full offline scripture reading, verse highlighting, and personal study notes',
-          'Topical reading plans for peace, wisdom, leadership, and family life',
-          'Clean, distraction-free typography designed for daily quiet time'
+        desc: 'bAIble pairs distraction-free Bible reading with context-grounded AI study assistance—helping readers understand historical backgrounds, cross-references, and daily devotionals.',
+        bullets: [
+          'Semantic verse search with cited scriptural cross-references',
+          'Guided devotional plans & personal reflection journaling',
+          'Works offline for uninterrupted study anywhere'
         ],
         selectValue: 'bAIble'
       },
       osmocaire: {
-        badge: 'Clinical & Renal Care • Mobile + Clinic Sync',
+        tag: 'Clinical & Renal Care',
         title: 'OSMOCaiRE',
-        tagline: 'Offline-First Fluid, Sodium & Kidney Nutrition Companion',
-        description: 'OSMOCaiRE supports individuals managing chronic kidney and fluid-balance needs. Using on-device AI meal scanning and calm daily logging, patients stay on track privately and share structured summaries with clinicians over local Wi-Fi.',
-        highlights: [
-          'On-device AI meal scanner estimating sodium, potassium, and hidden fluids',
-          'Calm, non-alarmist tracking for daily fluid allowance, weight, and blood pressure',
-          '100% functional offline—no constant mobile data required',
-          'Encrypted local Wi-Fi syncing directly to healthcare provider dashboards'
+        desc: 'An offline-first AI mobile health companion built for individuals managing fluid, sodium, and kidney-friendly nutrition—featuring on-device meal scanning and encrypted local Wi-Fi provider sync.',
+        bullets: [
+          'On-device AI meal scanner for sodium, fluid & renal nutrition',
+          'Calm daily hydration, weight, and vitals tracking',
+          'Encrypted local Wi-Fi syncing to healthcare provider dashboards'
         ],
         selectValue: 'OSMOCaiRE'
       },
       lms: {
-        badge: 'EdTech Platform • Mobile + Web',
+        tag: 'Education & Training',
         title: 'letmetech LMS',
-        tagline: 'Mobile-First Adaptive Learning Management System',
-        description: 'Designed for schools, academies, and community programs that need reliable digital learning anywhere. Students can download lessons offline while educators track mastery with minimal administrative overhead.',
-        highlights: [
-          'Offline-first course modules, interactive quizzes, and automatic sync on reconnect',
-          'AI-generated study guides and competency gap insights for learners',
-          'Streamlined grading and attendance workflows that save teacher hours',
-          'Lightweight mobile experience optimized for entry-level smartphones'
+        desc: 'A lightweight, mobile-first Learning Management System designed for schools and organizations that need reliable course delivery even in low-connectivity environments.',
+        bullets: [
+          'Downloadable offline modules, videos, and assessments',
+          'AI-assisted study summaries and instant quiz feedback',
+          'Real-time learner progress dashboards for instructors'
         ],
         selectValue: 'letmetech LMS'
       },
       parkguide: {
-        badge: 'Smart Mobility • Driver App + Vendor Dashboard',
+        tag: 'Smart Mobility & Parking',
         title: 'ParkGuide (ParkKing)',
-        tagline: 'Privacy-First Smart Parking & Arrival Hold Platform',
-        description: 'ParkGuide connects everyday drivers with available parking spaces across commercial lots, establishments, and city zones while giving operators an asset-light path to smarter, safer lot management.',
-        highlights: [
-          'Privacy-blurred bay snapshots that automatically expire to protect driver identity',
-          'Integrated driver wallet for placing short arrival holds before pulling in',
-          'Easy vendor dashboard to create and price spots and track real-time earnings',
-          'Live CCTV feeds restricted strictly to authorized lot owners and security staff'
+        desc: 'Connects everyday drivers with available parking spaces across commercial lots, establishments, and city zones—featuring privacy-blurred bay snapshots, driver wallet arrival holds, and a vendor pricing & security dashboard.',
+        bullets: [
+          'Auto-expiring, privacy-blurred bay availability snapshots',
+          'Integrated driver wallet with short pre-arrival spot holds',
+          'Operator dashboard for pricing, earnings & role-locked CCTV'
         ],
-        selectValue: 'ParkGuide'
+        selectValue: 'ParkGuide (ParkKing)'
       }
     };
 
-    let currentModalApp = 'All Apps / General Inquiry';
     const modal = document.getElementById('appModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalBullets = document.getElementById('modalBullets');
+    const modalCta = document.getElementById('modalCta');
+    const appInterestSelect = document.getElementById('appInterest');
 
-    function openAppModal(appKey) {
-      const data = appData[appKey];
-      if (!data) return;
-
-      currentModalApp = data.selectValue;
-      document.getElementById('modalBadge').textContent = data.badge;
-      document.getElementById('modalTitle').textContent = data.title;
-      document.getElementById('modalTagline').textContent = data.tagline;
-      document.getElementById('modalDescription').textContent = data.description;
-
-      const listEl = document.getElementById('modalHighlights');
-      listEl.innerHTML = data.highlights
-        .map(item => `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span><span>${item}</span></li>`)
-        .join('');
-
+    function openAppModal(key) {
+      const item = appData[key];
+      if (!item) return;
+      modalTag.textContent = item.tag;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modalBullets.innerHTML = item.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="text-blue-600 font-bold">&#10003;</span><span>${b}</span></li>`).join('');
+      modalCta.onclick = () => {
+        appInterestSelect.value = item.selectValue;
+        closeAppModal();
+      };
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -846,29 +1002,62 @@
       modal.classList.remove('flex');
     }
 
-    function selectAppInForm() {
-      const selectEl = document.getElementById('appInterest');
-      if (selectEl) {
-        selectEl.value = currentModalApp;
-      }
-      closeAppModal();
-    }
-
-    // Close modal when clicking outside dialog card
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeAppModal();
-      }
+      if (e.target === modal) closeAppModal();
     });
 
-    // Contact Form Submission Handler
+    // Contact Form Submission Handler (Sends directly to avcanono@gmail.com via FormSubmit AJAX)
     const contactForm = document.getElementById('contactForm');
     const formFeedback = document.getElementById('formFeedback');
+    const submitBtn = document.getElementById('submitBtn');
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      formFeedback.classList.remove('hidden');
-      contactForm.reset();
+
+      const senderName = document.getElementById('name').value.trim();
+      const senderEmail = document.getElementById('email').value.trim();
+      const appInterest = document.getElementById('appInterest').value;
+      const messageBody = document.getElementById('message').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Message...';
+      formFeedback.classList.add('hidden');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/avcanono@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: senderName,
+            email: senderEmail,
+            _replyto: senderEmail,
+            _subject: `letmetech Inquiry: ${appInterest}`,
+            application: appInterest,
+            message: messageBody
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Submission failed');
+        }
+
+        formFeedback.innerHTML = 'Thank you! Your inquiry has been sent to <strong>avcanono@gmail.com</strong>.';
+        formFeedback.classList.remove('hidden');
+        contactForm.reset();
+      } catch (error) {
+        const subject = encodeURIComponent(`letmetech Inquiry: ${appInterest}`);
+        const body = encodeURIComponent(`Name: ${senderName}\nEmail: ${senderEmail}\nApp/Interest: ${appInterest}\n\nMessage:\n${messageBody}`);
+        window.location.href = `mailto:avcanono@gmail.com?subject=${subject}&body=${body}`;
+
+        formFeedback.innerHTML = 'Opening your email client to send directly to <strong>avcanono@gmail.com</strong>.';
+        formFeedback.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message to letmetech';
+      }
     });
   </script>
 </body>
